@@ -31,11 +31,11 @@ for filename in files:
     print("\nFirst 5 Rows:")
     print(df.head())
 
-    print("\nData types:")
+    print("\nData Types:")
     print(df.dtypes)
 
-    print("\nDataset dimensions:")
+    print("\nDataset Dimensions:")
     print(df.shape)
 
-    print("\nMissing values:")
+    print("\nMissing Values:")
     print(df.isnull().sum())
