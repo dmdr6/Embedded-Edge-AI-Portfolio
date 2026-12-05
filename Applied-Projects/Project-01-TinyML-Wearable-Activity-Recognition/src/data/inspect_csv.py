@@ -36,3 +36,6 @@ for filename in files:
 
     print("\nDataset dimensions:")
     print(df.shape)
+
+    print("\nMissing values:")
+    print(df.isnull().sum())
