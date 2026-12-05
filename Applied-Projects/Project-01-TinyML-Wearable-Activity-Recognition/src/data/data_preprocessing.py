@@ -6,9 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 # 1. Configuration
-
 DATA_FOLDER = "."
-
 WINDOW_SIZE = 50
 OVERLAP = 25
 
@@ -38,9 +36,7 @@ ACTIVITY_FILES = {
 }
 
 # 2. Extract features
-
 def extract_features(df):
-
     features = []
     labels = []
 
@@ -83,11 +79,8 @@ def extract_features(df):
 
     return np.array(features), np.array(labels)
 
-
 # 3. Load CSV Files
-
 def load_dataset(file_list):
-
     all_features = []
     all_labels = []
 
@@ -148,16 +141,12 @@ def load_dataset(file_list):
 
     # Combine all CSV files
     X = np.concatenate(all_features, axis=0)
-
     y = np.concatenate(all_labels, axis=0)
 
     return X, y
 
-
 # 4. Split Data into Training and Testing
-
 def prepare_data():
-
     train_files = []
     test_files = []
 
@@ -189,30 +178,21 @@ def prepare_data():
 
     # Normalize features
     scaler = StandardScaler()
-
     X_train = scaler.fit_transform(X_train)
-
     X_test = scaler.transform(X_test)
 
     print("\nDATA PREPARATION COMPLETE")
-
     print("Training features:", X_train.shape)
     print("Testing features:", X_test.shape)
-
     print("Training labels:", y_train.shape)
     print("Testing labels:", y_test.shape)
 
     return X_train, X_test, y_train, y_test, scaler
 
-
 # 5. Test this file directly
-
 if __name__ == "__main__":
-
     X_train, X_test, y_train, y_test, scaler = prepare_data()
 
     print("\nFeature extraction successful!")
-
     print("Number of input features:", X_train.shape[1])
-
     print("Number of activity classes:", len(np.unique(y_train)))
