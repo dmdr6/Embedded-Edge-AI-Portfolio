@@ -10,7 +10,7 @@ DATA_FOLDER = "."
 WINDOW_SIZE = 50
 OVERLAP = 25
 
-# Sensor columns from your actual CSV files
+# Sensor columns from the actual CSV files
 SENSOR_COLUMNS = [
     'AccX(g)',
     'AccY(g)',
